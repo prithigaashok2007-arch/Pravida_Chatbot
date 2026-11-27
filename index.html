@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="PRAVIDA – Ideas. Impact. Innovation. Business innovation and opportunity platform (prototype)." />
+<meta name="theme-color" content="#183B65" />
+<title>PRAVIDA – Ideas. Impact. Innovation.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--ivory:#f5f0e6;--ivory-2:#fbf8f1;--white:#fff;--navy:#183b65;--navy-dark:#112c4c;--blue:#527da8;--blue-soft:#e6edf5;--line:#ddd5c3;--text:#1d2b3d;--muted:#5d6b7c;--danger:#b3382c;--danger-soft:#fbeceb;--ok:#2f7a54;--radius:16px;--shadow:0 4px 18px rgba(24,59,101,.08);--shadow-lg:0 14px 40px rgba(24,59,101,.16);--serif:'Playfair Display',Georgia,serif;--sans:Inter,'Noto Sans Tamil',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);background:var(--ivory);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.25;margin:0 0 .5rem}
+h1{font-size:clamp(1.9rem,5vw,3rem)}h2{font-size:clamp(1.4rem,3.4vw,2rem)}h3{font-size:1.2rem}h4{font-size:1.05rem}
+p{margin:0 0 .9rem}ul,ol{padding-left:1.2rem}button{font-family:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:200}.skip-link:focus{left:8px}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 18px}.narrow{max-width:760px}.center{text-align:center}
+.muted{color:var(--muted);font-size:.92rem}.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;padding:.65rem 1.3rem;font-size:.97rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn:not(:disabled):active{transform:translateY(1px)}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:not(:disabled):hover{background:var(--navy-dark);box-shadow:var(--shadow)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--navy)}.btn-outline:hover{background:var(--navy);color:#fff}
+.btn-ghost{background:transparent;color:var(--navy)}.btn-ghost:not(:disabled):hover{background:var(--blue-soft)}
+.btn-sm{padding:.45rem 1rem;font-size:.88rem}.btn-lg{padding:.85rem 1.7rem;font-size:1.02rem}.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.icon-btn{background:none;border:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--muted);width:38px;height:38px;border-radius:50%}.icon-btn:hover{background:var(--blue-soft);color:var(--navy)}
+.spinner{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo-text{display:flex;flex-direction:column;line-height:1.1;text-align:left}
+.logo-name{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.08em;color:var(--navy)}
+.logo-tag{font-size:.66rem;letter-spacing:.06em;color:var(--blue);font-weight:600;text-transform:uppercase}
+.logo-light .logo-name{color:var(--ivory)}.logo-light .logo-tag{color:#b9cde2}
+.navbar{position:sticky;top:0;z-index:50;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;position:relative}
+.brand-btn{background:none;border:none;padding:0;cursor:pointer}
+.nav{display:none}.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav-link{background:none;border:none;cursor:pointer;padding:.5rem .85rem;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--text);transition:background .2s}
+.nav-link:hover{background:var(--blue-soft)}.nav-link.active{color:var(--navy);font-weight:700;background:var(--blue-soft)}
+.menu-toggle{display:inline-flex;flex-direction:column;gap:5px;background:none;border:1.5px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.menu-toggle span{width:20px;height:2px;background:var(--navy);border-radius:2px}
+.nav.open{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:absolute;top:100%;left:0;right:0;background:var(--ivory-2);padding:14px 18px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.nav.open ul{flex-direction:column}.nav.open .nav-link{width:100%;text-align:left;padding:.7rem .9rem}
+@media(min-width:860px){.menu-toggle{display:none}.nav,.nav.open{display:flex;flex-direction:row;align-items:center;gap:16px;position:static;background:none;border:none;box-shadow:none;padding:0}}
+.hero{padding:36px 0 28px}.hero-inner{display:grid;gap:28px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--blue);margin-bottom:.7rem}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin:.6rem 0 1.5rem}
+.hero-art{width:100%;height:auto;filter:drop-shadow(0 12px 28px rgba(24,59,101,.14))}
+@media(min-width:900px){.hero{padding:64px 0 48px}.hero-inner{grid-template-columns:1.05fr .95fr;gap:48px}}
+.section{padding:56px 0}.section-alt{background:var(--ivory-2);border-block:1px solid var(--line)}
+.section-lead{color:var(--muted);font-size:1.05rem}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.container.grid{margin-top:28px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s,border-color .25s}
+.feature-card:hover,.problem-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.feature-icon{display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:14px;background:var(--blue-soft);color:var(--navy);margin-bottom:14px}.feature-icon svg{width:26px;height:26px}
+.steps{list-style:none;padding:0;margin-top:26px}
+.step-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:10px}
+.contact-box{display:inline-flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 26px;margin-top:8px}
+.page{padding-top:24px;padding-bottom:56px}.page-head{margin:8px 0 18px}.page-head p{color:var(--muted)}
+.flow-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px;overflow-x:auto}
+.flow-steps li{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:.85rem;color:var(--muted)}
+.flow-steps li:not(:last-child)::after{content:'';flex:1;height:2px;background:var(--line);margin-left:4px;min-width:10px}
+.flow-dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1.5px solid var(--line);font-weight:700;font-size:.78rem}
+.flow-steps li.current{color:var(--navy);font-weight:700}.flow-steps li.current .flow-dot{background:var(--navy);color:#fff;border-color:var(--navy)}
+.flow-steps li.done .flow-dot{background:var(--blue);color:#fff;border-color:var(--blue)}.flow-steps li.done::after{background:var(--blue)}
+@media(max-width:560px){.flow-label{display:none}.flow-steps li.current .flow-label{display:inline}}
+.notice{background:var(--blue-soft);border:1px solid #c6d6e7;color:var(--navy);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:.93rem}
+.notice-strong{background:#fff6dd;border-color:#ecd68a;color:#5b4a10}
+.form{display:grid;gap:18px}.form-section{border:1px solid var(--line);margin:0;min-width:0}
+.form-section legend{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--navy);padding:0 8px}.form-section h2{font-size:1.3rem}
+.form-grid{display:grid;gap:4px 18px;grid-template-columns:1fr}
+@media(min-width:700px){.form-grid{grid-template-columns:1fr 1fr}.form-grid.single{grid-template-columns:1fr}.span-2{grid-column:span 2}}
+.field{display:flex;flex-direction:column;margin-bottom:8px}
+.field label,.field-label{font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--navy)}
+.req{color:var(--danger)}.opt{color:var(--muted);font-weight:400;font-size:.82rem}
+input[type=text],input[type=email],input:not([type]),select,textarea{width:100%;font:inherit;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:var(--ivory-2);color:var(--text);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(82,125,168,.25);background:#fff}
+textarea{resize:vertical;min-height:44px}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--danger);background:var(--danger-soft)}
+.field-meta{display:flex;justify-content:space-between;gap:8px;min-height:1.2rem;margin-top:4px}
+.error-text{color:var(--danger);font-size:.84rem}.counter{color:var(--muted);font-size:.78rem;margin-left:auto;white-space:nowrap}.hint{color:var(--muted);font-size:.82rem}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;font-size:.92rem!important;cursor:pointer}
+.consent input,.checklist input,.chip input{width:18px;height:18px;accent-color:var(--navy);flex:none;margin-top:3px}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--ivory-2);cursor:pointer;font-size:.9rem;transition:all .2s}.chip input{margin:0}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}.chip.on input{accent-color:#fff}.chip:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.problem-group{margin:30px 0}.problem-group h2{margin-bottom:2px}.problem-group .muted{margin-bottom:14px}
+.problem-card{display:flex;flex-direction:column;gap:4px}
+.problem-card.is-selected{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy),var(--shadow)}
+.problem-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{display:inline-block;font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--navy)}
+.tag-selected{background:var(--navy);color:#fff}.tag-demo{background:#fff6dd;color:#5b4a10;margin-bottom:12px}
+.problem-short{color:var(--muted);flex:1}.problem-meta{margin:0 0 14px;display:grid;gap:6px;font-size:.86rem}
+.problem-meta div{display:flex;gap:8px}.problem-meta dt{font-weight:700;color:var(--navy);min-width:56px}.problem-meta dd{margin:0}
+.selected-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:var(--radius);padding:14px 18px;margin-bottom:8px;box-shadow:var(--shadow)}
+.selected-bar div{display:flex;flex-direction:column}.selected-bar .muted{color:#b9cde2}
+.selected-bar .btn-primary{background:var(--ivory);color:var(--navy)}.selected-bar .btn-primary:hover{background:#fff}
+.modal-backdrop{position:fixed;inset:0;background:rgba(17,44,76,.5);display:grid;place-items:center;padding:16px;z-index:100;animation:fade .2s ease}
+.modal{background:var(--ivory-2);border-radius:20px;width:100%;max-width:620px;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:pop .25s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 8px;gap:10px}.modal-head h2{margin:0}
+.modal-body{padding:8px 22px 16px;overflow-y:auto}.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lead{font-size:1.02rem}.detail-list{display:grid;gap:10px;margin:14px 0}
+.detail-list div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.detail-list dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:700}.detail-list dd{margin:2px 0 0}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.two-col{display:grid;gap:18px}@media(min-width:900px){.two-col{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.summary-problem{font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:0}
+.tick-list{list-style:none;padding:0;display:grid;gap:8px}.tick-list li{padding-left:26px;position:relative}.tick-list li::before{content:'✓';position:absolute;left:0;color:var(--ok);font-weight:700}
+.receipt{max-width:560px;margin:24px auto;text-align:center}.receipt .detail-list{text-align:left}
+.receipt-check{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.6rem;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin:4px 0 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:none;padding:10px 16px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.active{color:var(--navy);border-color:var(--navy)}
+.chat{display:flex;flex-direction:column;background:var(--ivory-2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;height:calc(100dvh - 250px);min-height:460px;max-height:760px}
+.chat-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--white);border-bottom:1px solid var(--line)}
+.chat-title{display:flex;gap:10px;align-items:center;min-width:0}.chat-title h2{margin:0;font-size:1.15rem}
+.chat-title p{margin:0;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang-select{display:inline-flex;background:var(--blue-soft);border-radius:999px;padding:3px}
+.lang-btn{background:none;border:none;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--navy);cursor:pointer}.lang-btn.active{background:var(--navy);color:#fff}
+.chat-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px;background:var(--ivory)}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:100%;animation:fade .25s ease}.msg-user{justify-content:flex-end}.msg-avatar{flex:none;display:inline-flex}
+.bubble{padding:11px 15px;border-radius:18px;max-width:min(82%,680px);word-wrap:break-word;overflow-wrap:anywhere;font-size:.97rem}
+.bubble p{margin:0 0 .6rem}.bubble>:last-child{margin-bottom:0}.bubble ul,.bubble ol{margin:0 0 .6rem;padding-left:1.25rem}.bubble li{margin-bottom:.25rem}
+.bubble code{background:rgba(24,59,101,.08);padding:1px 5px;border-radius:5px;font-size:.9em}.md-heading{font-weight:700}
+.msg-user .bubble{background:var(--navy);color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+.msg-assistant .bubble{background:var(--white);color:var(--navy);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg-error .bubble{background:var(--danger-soft);border-color:#e6b8b3;color:var(--danger)}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:bounce 1.2s infinite ease-in-out}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-6px);opacity:1}}
+.chat-input{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;background:var(--white);border-top:1px solid var(--line)}
+.chat-input textarea{flex:1;max-height:160px;border-radius:14px}.send-btn{min-width:84px}
+.chat-foot{margin:0;padding:6px 14px 10px;font-size:.74rem;color:var(--muted);background:var(--white)}
+@media(max-width:560px){.chat{height:calc(100dvh - 210px);border-radius:14px}.bubble{max-width:88%}.chat-tools{width:100%;justify-content:space-between}}
+.section-sub{margin:26px 0 12px}.opp-card p{margin:6px 0;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px}.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.92rem}
+.template-card{display:flex;flex-direction:column}.template-card .btn{align-self:flex-start;margin-top:auto}
+#toasts{position:fixed;z-index:300;top:78px;right:16px;left:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:420px;width:100%;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-lg);animation:slide .3s ease}
+.toast-success{border-left-color:var(--ok)}.toast-error{border-left-color:var(--danger)}
+.toast-icon{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem;background:var(--blue)}
+.toast-success .toast-icon{background:var(--ok)}.toast-error .toast-icon{background:var(--danger)}
+.toast-msg{flex:1;font-size:.92rem}.toast-close{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);line-height:1}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+.footer{background:var(--navy);color:#d7e3f0;margin-top:24px;padding:38px 0 22px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}.footer-brand p{max-width:360px;margin-top:12px;font-size:.9rem}
+.footer-links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 20px;align-self:flex-start}
+.footer-links button{background:none;border:none;color:#d7e3f0;cursor:pointer;font-size:.95rem;padding:4px 0}.footer-links button:hover{color:#fff;text-decoration:underline}
+.footer-note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:.8rem;color:#9fb7d1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= DATA ================= */
+const PURPOSES = { user: 'Social / Non-Profit / Community Impact', investor: 'Commercial / Business Opportunity' };
+const ORIGINS = { user: 'User-Defined', investor: 'Investor-Defined' };
+const PROBLEMS = [
+  { id: 'p1', category: 'investor', title: 'Digital Construction Material Cart', domain: 'Construction / Technology',
+    short: 'A digital platform to identify, compare, organize and manage construction materials for a project.',
+    description: 'Create a digital platform that helps construction professionals, contractors and individuals identify, compare, organize and manage construction materials required for a project, reducing manual purchasing processes and improving procurement visibility.',
+    impact: 'Less time and money lost to manual procurement, clearer cost visibility for contractors and home builders, and a scalable marketplace channel for material vendors.',
+    solution: 'Digital shopping cart, materials catalog, cost estimation, vendor comparison and project-based material management.' },
+  { id: 'p2', category: 'user', title: 'Community Learning Accessibility', domain: 'Education / Social Innovation',
+    short: 'Improve access to organized learning resources, mentorship and guidance for underserved students.',
+    description: 'Students in underserved communities may lack access to organized learning resources, mentorship and guidance. Develop a platform that improves access to educational support.',
+    impact: 'Better learning outcomes and confidence for students who currently lack structured support, and stronger links between volunteers, mentors and communities.',
+    solution: 'Curated free learning paths, volunteer mentor matching, offline-friendly content, community learning hubs and progress tracking.' },
+  { id: 'p3', category: 'user', title: 'Smart Food Waste Management', domain: 'Sustainability / Environment',
+    short: 'Track, redistribute and responsibly use surplus food from restaurants, households and institutions.',
+    description: 'Restaurants, households and institutions may generate avoidable food waste. Explore a system that improves waste tracking, redistribution and responsible resource usage.',
+    impact: 'Reduced food waste and emissions, surplus food reaching people who need it, and greater awareness of responsible consumption.',
+    solution: 'Surplus-food listing and pickup coordination, waste logging dashboards, partnerships with food banks and composting or recycling partners.' },
+  { id: 'p4', category: 'investor', title: 'Small Business Inventory Optimization', domain: 'Business / Technology',
+    short: 'Help small retailers monitor stock, forecast demand and avoid shortages or overstocking.',
+    description: 'Small retailers often struggle to monitor stock levels, forecast demand and prevent inventory shortages or overstocking. Develop a business-oriented inventory management solution.',
+    impact: 'Lower carrying costs and fewer lost sales for small retailers, with a recurring-revenue software opportunity.',
+    solution: 'Lightweight stock tracking, low-stock alerts, simple demand forecasting, supplier reorder suggestions and a mobile-first interface.' },
+  { id: 'p5', category: 'investor', title: 'Affordable Local Service Discovery', domain: 'Technology / Marketplace',
+    short: 'A reliable, organized platform for discovering, comparing and connecting with local service providers.',
+    description: 'Customers and local service providers often lack a reliable, organized platform for discovering, comparing and connecting with suitable service providers.',
+    impact: 'Easier access to trusted, affordable services for customers and steadier work and visibility for local providers.',
+    solution: 'Provider profiles, transparent pricing, ratings and verification, booking and enquiry flows, and a commission or subscription model.' }
+];
+const OPPS = [
+  { type: 'Internship', title: 'Business Analyst Intern (Sample)', detail: 'Support market research and competitor mapping for an early-stage venture.', dur: '8 weeks · sample' },
+  { type: 'Internship', title: 'Social Impact Research Intern (Sample)', detail: 'Document community needs and help shape a non-profit pilot plan.', dur: '6 weeks · sample' },
+  { type: 'Investor Session', title: 'Pitch Practice Session (Sample)', detail: 'A simulated 10-minute investor pitch with feedback questions.', dur: '1 session · sample' },
+  { type: 'Team', title: 'Founding Team Collaboration Sprint (Sample)', detail: 'Practice splitting roles, owners and weekly goals for a new venture.', dur: '2 weeks · sample' }
+];
+const TEMPLATES = [
+  { id: 'internship', title: 'Internship Planning', prompt: 'Help me plan an internship search and application strategy that fits my selected problem statement.',
+    items: ['Define 2–3 learning goals for the internship', 'List target roles and organizations (research real ones yourself)', 'Prepare a one-page resume focused on relevant skills', 'Draft a short, tailored outreach message', 'Set a weekly application and follow-up routine'] },
+  { id: 'investor', title: 'Investor Meeting Preparation', prompt: 'Help me prepare for an investor meeting about my selected problem statement, including likely questions.',
+    items: ['State the problem and who has it in one sentence', 'Prepare a 2-minute opening summary', 'Know your market size assumptions and their sources', 'Prepare answers on revenue model, costs and risks', 'Define a clear ask and next step'] },
+  { id: 'pitch', title: 'Pitch & Presentation Plan', prompt: 'Help me outline a pitch deck and presentation plan for my selected problem statement.',
+    items: ['Problem and opportunity', 'Solution and how it works', 'Target customers and market', 'Business or impact model', 'Traction, roadmap and team', 'Budget, ask and closing summary'] },
+  { id: 'team', title: 'Team Collaboration', prompt: 'Help me plan roles, responsibilities and communication for my project team.',
+    items: ['List the skills the project needs', 'Assign an owner for each workstream', 'Agree on tools and a weekly check-in', 'Write down decision-making rules', 'Review progress and roles monthly'] },
+  { id: 'milestones', title: 'Project Milestones & Meetings', prompt: 'Help me create project milestones and a meeting schedule for my selected problem statement.',
+    items: ['Week 1–2: Validate the problem with 10 conversations', 'Week 3–4: Define scope and a minimum viable solution', 'Week 5–8: Build or prototype and gather feedback', 'Fortnightly review meeting with a written agenda', 'Month 3: Decide whether to iterate, pivot or scale'] },
+  { id: 'proposal', title: 'Proposal Planning', prompt: 'Help me plan a project proposal for my selected problem statement.',
+    items: ['Executive summary', 'Problem statement and objectives', 'Proposed approach and timeline', 'Budget and resource needs', 'Expected outcomes and how you will measure them', 'Risks and mitigation'] }
+];
+const STATUSES = ['Student', 'Working', 'Non-working', 'Entrepreneur'];
+const DOMAINS = ['Technology', 'Artificial Intelligence', 'Healthcare', 'Education', 'Agriculture', 'Finance', 'Construction', 'Sustainability', 'Social Innovation', 'Marketing', 'Entrepreneurship', 'Other'];
+const LANGS = ['English', 'Tamil', 'Tanglish'];
+const GREETING = "Welcome to PRAVIDA! I'm your business-focused AI assistant. You can ask me about business ideas, planning, market research, investor preparation, entrepreneurship or strategies for developing your selected problem. How can I help you today?";
+const INFO = {
+  privacy: { title: 'Privacy', body: [
+    "This is a front-end prototype. Profile and demo payment details you type stay only in this browser tab's memory and are never saved to a server or database.",
+    'When you chat with PRAVIDA AI, your messages, the selected problem title and your optional skills, domains and status are sent through a serverless function to the AI service. Your name, phone, address and payment details are never sent.',
+    'Please use demo or fictional information only. Refreshing or closing the tab clears everything.'] },
+  disclaimer: { title: 'Disclaimer', body: [
+    'PRAVIDA is a prototype. Problem statements, opportunities, internships and templates are simulated samples.',
+    'The payment step is a simulation; no real payment is processed and no bank or payment system is contacted.',
+    'PRAVIDA AI gives general business guidance only. It is not a certified financial, legal, tax or investment advisor and does not provide real investor contacts, funding offers or confirmed opportunities. AI answers can be wrong, so verify important information.'] }
+};
+const LIM = { fullName: 100, age: 2, phone: 12, address: 200, email: 100, qualification: 100, college: 100, degree: 100, cgpa: 5, twelfth: 3, gradYear: 4, skills: 200, interests: 300, holder: 100, bank: 100, account: 16, amount: 5 };
+
+/* ================= STATE ================= */
+const emptyProfile = () => ({ fullName: '', age: '', phone: '', address: '', email: '', qualification: '', workingStatus: '', college: '', degree: '', cgpa: '', twelfth: '', gradYear: '', domains: [], skills: '', interests: '', consent: false });
+const emptyPay = () => ({ holder: '', bank: '', account: '', amount: '', ack: false });
+const state = {
+  page: 'home', profile: null, problem: null, unlocked: false, menu: false, tab: 'chat',
+  pf: emptyProfile(), pay: emptyPay(), errors: {}, receipt: null, countdown: 0, processing: false,
+  checks: {}, chat: { messages: [{ role: 'assistant', content: GREETING, id: 'greet' }], loading: false, language: 'English', draft: '', session: 0 }
+};
+let countdownTimer = null, uidN = 0;
+
+/* ================= HELPERS ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = (v) => v.replace(/\D/g, '');
+
+function toast(message, type = 'success') {
+  const box = $('#toasts');
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${type === 'success' ? '✓' : type === 'error' ? '!' : 'i'}</span><span class="toast-msg">${esc(message)}</span><button type="button" class="toast-close" aria-label="Dismiss notification">×</button>`;
+  const remove = () => el.remove();
+  el.querySelector('button').addEventListener('click', remove);
+  while (box.children.length >= 4) box.firstChild.remove();
+  box.appendChild(el);
+  setTimeout(remove, type === 'error' ? 6000 : 4000);
+}
+
+/* ================= SVG ART ================= */
+function woman(x, y, skin, hair, body, side = 1, h = 70) {
+  const s = side;
+  return `<g transform="translate(${x} ${y})">
+  <path d="M-11 8 Q-12 30 -9 32 L9 32 Q12 30 11 8 Z" fill="${hair}"/>
+  <path d="M-16 ${22 + h} V34 Q-16 22 0 22 Q16 22 16 34 V${22 + h} Z" fill="${body}"/>
+  <rect x="-3.5" y="17" width="7" height="7" rx="3" fill="${skin}"/><circle cx="0" cy="9" r="9" fill="${skin}"/>
+  <path d="M-9.5 8 Q-9 -2 0 -2 Q9 -2 9.5 8 Q4 3 -3 3 Q-7 3 -9.5 8 Z" fill="${hair}"/>
+  <path d="M${13 * s} 34 L${22 * s} 22" stroke="${body}" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <circle cx="${22 * s}" cy="19.5" r="4.4" fill="${skin}"/><rect x="${22 * s - 1.8}" y="10.5" width="3.6" height="8" rx="1.8" fill="${skin}"/></g>`;
+}
+let clipN = 0;
+function logoMark(size = 44) {
+  const id = 'lc' + clipN++;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" role="img" aria-label="PRAVIDA logo: three women giving a thumbs up"><defs><clipPath id="${id}"><circle cx="60" cy="60" r="55"/></clipPath></defs>
+  <circle cx="60" cy="60" r="58" fill="#FBF8F1" stroke="#183B65" stroke-width="3"/><g clip-path="url(#${id})"><circle cx="60" cy="60" r="55" fill="#E6EDF5"/>
+  ${woman(30, 42, '#C98F6B', '#2B2B3A', '#527DA8', -1, 50)}${woman(90, 42, '#E8B796', '#5A3A2A', '#527DA8', 1, 50)}${woman(60, 28, '#A56C4B', '#1E1E2A', '#183B65', 1, 70)}</g></svg>`;
+}
+const logo = (size = 44, tagline = false, light = false) => `<span class="logo ${light ? 'logo-light' : ''}">${logoMark(size)}<span class="logo-text"><span class="logo-name">PRAVIDA</span>${tagline ? '<span class="logo-tag">Ideas. Impact. Innovation.</span>' : ''}</span></span>`;
+
+function heroArt() {
+  return `<svg viewBox="0 0 520 420" class="hero-art" role="img" aria-label="Illustration of three entrepreneurs collaborating around an idea, a growth chart and connected opportunities">
+  <defs><clipPath id="hc"><rect x="20" y="20" width="480" height="380" rx="28"/></clipPath></defs>
+  <rect x="20" y="20" width="480" height="380" rx="28" fill="#FBF8F1" stroke="#D9D2C0"/>
+  <g clip-path="url(#hc)"><circle cx="260" cy="250" r="190" fill="#E6EDF5"/><circle cx="260" cy="250" r="130" fill="#D5E1EE"/>
+  <g stroke="#527DA8" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".7"><path d="M260 120 L110 175"/><path d="M260 120 L410 175"/><path d="M110 175 L110 300"/><path d="M410 175 L410 300"/></g>
+  <g transform="translate(260 78)"><circle r="44" fill="#F5E7B8" opacity=".55"/><path d="M0 -26 C-18 -26 -26 -12 -26 -2 C-26 10 -16 14 -14 24 H14 C16 14 26 10 26 -2 C26 -12 18 -26 0 -26 Z" fill="#F2C94C" stroke="#183B65" stroke-width="2.5"/><rect x="-11" y="26" width="22" height="7" rx="3" fill="#183B65"/><rect x="-8" y="35" width="16" height="5" rx="2.5" fill="#183B65"/></g>
+  <g font-family="Inter,sans-serif" font-size="13" font-weight="600">
+   <g transform="translate(56 150)"><rect width="104" height="34" rx="17" fill="#fff" stroke="#D9D2C0"/><circle cx="18" cy="17" r="6" fill="#527DA8"/><text x="32" y="22" fill="#183B65">Ideas</text></g>
+   <g transform="translate(360 150)"><rect width="104" height="34" rx="17" fill="#fff" stroke="#D9D2C0"/><circle cx="18" cy="17" r="6" fill="#183B65"/><text x="32" y="22" fill="#183B65">Impact</text></g>
+   <g transform="translate(360 290)"><rect width="112" height="34" rx="17" fill="#fff" stroke="#D9D2C0"/><circle cx="18" cy="17" r="6" fill="#527DA8"/><text x="32" y="22" fill="#183B65">Growth</text></g></g>
+  <g transform="translate(46 290)"><rect width="108" height="70" rx="12" fill="#fff" stroke="#D9D2C0"/><rect x="14" y="40" width="14" height="20" rx="3" fill="#A9BFD6"/><rect x="36" y="30" width="14" height="30" rx="3" fill="#527DA8"/><rect x="58" y="20" width="14" height="40" rx="3" fill="#527DA8"/><rect x="80" y="10" width="14" height="50" rx="3" fill="#183B65"/></g>
+  ${woman(170, 170, '#C98F6B', '#2B2B3A', '#527DA8', -1, 120)}${woman(350, 170, '#E8B796', '#5A3A2A', '#527DA8', 1, 120)}${woman(260, 150, '#A56C4B', '#1E1E2A', '#183B65', 1, 140)}</g></svg>`;
+}
+
+/* ================= SHARED UI ================= */
+function navbar() {
+  const p = state.page;
+  const link = (label, act, active) => `<li><button type="button" class="nav-link ${active ? 'active' : ''}" data-action="${act}" ${active ? 'aria-current="page"' : ''}>${label}</button></li>`;
+  return `<header class="navbar"><div class="container navbar-inner">
+  <button type="button" class="brand-btn" data-action="go:home" aria-label="PRAVIDA home">${logo(42, true)}</button>
+  <button type="button" class="menu-toggle" data-action="menu" aria-expanded="${state.menu}" aria-controls="main-nav" aria-label="${state.menu ? 'Close menu' : 'Open menu'}"><span></span><span></span><span></span></button>
+  <nav id="main-nav" class="nav ${state.menu ? 'open' : ''}" aria-label="Main"><ul>
+   ${link('Home', 'go:home', p === 'home')}${link('Explore Problems', 'go:problems', p === 'problems')}${link('About', 'scroll:about')}${link('Contact', 'scroll:contact')}${state.unlocked ? link('PRAVIDA AI', 'go:chat', p === 'chat') : ''}</ul>
+   ${state.unlocked ? '' : '<button type="button" class="btn btn-primary btn-sm" data-action="go:profile">Get Started</button>'}</nav></div></header>`;
+}
+function footer() {
+  return `<footer class="footer"><div class="container footer-inner"><div class="footer-brand">${logo(40, true, true)}<p>A prototype platform connecting real-world challenges, business opportunities and intelligent guidance.</p></div>
+  <ul class="footer-links" aria-label="Footer"><li><button type="button" data-action="scroll:about">About</button></li><li><button type="button" data-action="scroll:contact">Contact</button></li><li><button type="button" data-action="info:privacy">Privacy</button></li><li><button type="button" data-action="info:disclaimer">Disclaimer</button></li></ul></div>
+  <div class="container footer-note">© ${new Date().getFullYear()} PRAVIDA prototype. Demo data only — no real payments, opportunities or investor contacts.</div></footer>`;
+}
+function flow(current) {
+  const steps = [['profile', 'Profile'], ['problems', 'Problems'], ['payment', 'Access'], ['chat', 'PRAVIDA AI']];
+  const idx = steps.findIndex((s) => s[0] === current);
+  return `<ol class="flow-steps" aria-label="Progress">${steps.map((s, i) => `<li class="${i < idx ? 'done' : i === idx ? 'current' : ''}" ${i === idx ? 'aria-current="step"' : ''}><span class="flow-dot">${i < idx ? '✓' : i + 1}</span><span class="flow-label">${s[1]}</span></li>`).join('')}</ol>`;
+}
+function openModal(title, body, footerHtml = '') {
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title">${esc(title)}</h2><button type="button" class="icon-btn" data-action="close-modal" aria-label="Close dialog">×</button></div>
+  <div class="modal-body">${body}</div>${footerHtml ? `<div class="modal-foot">${footerHtml}</div>` : ''}</div></div>`;
+  document.body.style.overflow = 'hidden';
+  root.dataset.prev = '';
+  $('.icon-btn', root).focus();
+}
+function closeModal() { $('#modal-root').innerHTML = ''; document.body.style.overflow = ''; }
+
+/* field builder: form is 'pf' or 'pay' */
+function field(form, name, label, o = {}) {
+  const v = state[form][name] ?? '', err = state.errors[name], id = `${form}-${name}`;
+  const mark = o.req ? '<span class="req" aria-hidden="true"> *</span>' : '<span class="opt"> (optional)</span>';
+  const desc = [err && `err-${id}`, o.hint && `hint-${id}`].filter(Boolean).join(' ');
+  const attrs = `id="${id}" data-f="${form}.${name}" ${o.limit ? `maxlength="${o.limit}"` : ''} aria-invalid="${!!err}" ${desc ? `aria-describedby="${desc}"` : ''} ${o.req ? 'aria-required="true"' : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} autocomplete="off"`;
+  let ctl;
+  if (o.select) ctl = `<select ${attrs}><option value="">Select status…</option>${o.select.map((s) => `<option ${v === s ? 'selected' : ''}>${s}</option>`).join('')}</select>`;
+  else if (o.area) ctl = `<textarea ${attrs} rows="${o.area}">${esc(v)}</textarea>`;
+  else ctl = `<input ${o.type ? `type="${o.type}"` : ''} ${attrs} value="${esc(v)}" />`;
+  return `<div class="field ${err ? 'has-error' : ''} ${o.cls || ''}"><label for="${id}">${label}${mark}</label>${ctl}
+  <div class="field-meta"><span class="error-text" id="err-${id}" ${err ? 'role="alert"' : ''}>${esc(err || '')}</span>${o.limit ? `<span class="counter" id="cnt-${id}" aria-hidden="true">${String(v).length}/${o.limit}</span>` : ''}</div>
+  ${o.hint ? `<span class="hint" id="hint-${id}">${o.hint}</span>` : ''}</div>`;
+}
+function checkField(form, name, text) {
+  const id = `${form}-${name}`, err = state.errors[name];
+  return `<div class="field ${err ? 'has-error' : ''}"><label class="consent"><input type="checkbox" id="${id}" data-f="${form}.${name}" ${state[form][name] ? 'checked' : ''} aria-invalid="${!!err}" ${err ? `aria-describedby="err-${id}"` : ''}/><span>${text}</span></label><span class="error-text" id="err-${id}" ${err ? 'role="alert"' : ''}>${esc(err || '')}</span></div>`;
+}
+
+/* ================= PAGES ================= */
+function homePage() {
+  const feats = [
+    ['User-Defined Problems', 'Community and individual challenges with a focus on social benefit, non-profit and community impact.', '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'],
+    ['Investor-Defined Opportunities', 'Business challenges framed around commercial feasibility, profitability and market potential.', '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/>'],
+    ['PRAVIDA AI Business Assistant', 'A conversational assistant for planning, strategy, pitches and research, in English, Tamil or Tanglish.', '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/>']
+  ];
+  const steps = [['Create your profile', 'Share your background and interests (demo data only).'], ['Explore problems', 'Browse user-defined and investor-defined problem statements.'], ['Select & unlock', 'Choose one problem and complete the simulated access step.'], ['Plan with PRAVIDA AI', 'Develop your idea, pitch and roadmap with an AI business assistant.']];
+  return `<section class="hero"><div class="container hero-inner"><div>
+   <p class="eyebrow">Ideas. Impact. Innovation.</p><h1>Your Ideas. Your Opportunities. Your Next Move.</h1>
+   <p class="hero-sub">A platform connecting real-world challenges, business opportunities and intelligent business guidance.</p>
+   <div class="btn-row"><button type="button" class="btn btn-primary btn-lg" data-action="go:profile">Get Started</button><button type="button" class="btn btn-outline btn-lg" data-action="go:problems">Explore Problems</button></div></div>
+   <div>${heroArt()}</div></div></section>
+  <section class="section" id="about" tabindex="-1"><div class="container narrow"><h2>What is PRAVIDA?</h2>
+   <p class="section-lead">PRAVIDA is a business innovation and opportunity platform. It brings together problems defined by communities, challenges defined by investors, and an AI assistant that helps you turn an idea into a plan. Whether your goal is social impact or a profitable venture, PRAVIDA helps you understand the problem, shape a solution and prepare your next move.</p></div>
+   <div class="container grid">${feats.map((f) => `<article class="card feature-card"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${f[2]}</svg></span><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('')}</div></section>
+  <section class="section section-alt" id="how"><div class="container"><h2 class="center">How PRAVIDA works</h2><ol class="grid steps">${steps.map((s, i) => `<li class="card"><span class="step-num">${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></div></section>
+  <section class="section" id="contact" tabindex="-1"><div class="container narrow center"><h2>Contact</h2><p class="section-lead">This is a prototype, so the contact details below are placeholders and no messages are collected or stored.</p>
+   <div class="contact-box"><span><strong>Email:</strong> hello@pravida.example</span><span><strong>Hours:</strong> Mon–Fri, 9:00–17:00 (sample)</span></div></div></section>`;
+}
+
+function profilePage() {
+  const f = (n, l, o) => field('pf', n, l, o);
+  return `<div class="container page">${flow('profile')}<header class="page-head"><h1>Create your profile</h1><p>Tell us a little about yourself so PRAVIDA can tailor its guidance.</p></header>
+  <div class="notice" role="note"><strong>Prototype notice:</strong> please enter demo or fictional data only. Nothing is sent to or saved on a server; your entries stay in this browser tab and are cleared when you close or refresh it.</div>
+  <form class="form" id="profile-form" novalidate>
+  <fieldset class="card form-section"><legend>Personal information</legend><div class="form-grid">
+   ${f('fullName', 'Full Name', { req: 1, limit: LIM.fullName, cls: 'span-2' })}${f('age', 'Age', { req: 1, limit: LIM.age, mode: 'numeric' })}
+   ${f('phone', 'Phone Number', { req: 1, limit: LIM.phone, mode: 'numeric', hint: '10 to 12 digits, numbers only. Use a fictional number.' })}
+   ${f('email', 'Email Address', { type: 'email', limit: LIM.email })}${f('qualification', 'Qualification', { req: 1, limit: LIM.qualification })}
+   ${f('workingStatus', 'Working Status', { req: 1, select: STATUSES })}${f('address', 'Address', { area: 3, limit: LIM.address, cls: 'span-2' })}</div></fieldset>
+  <fieldset class="card form-section"><legend>Educational details</legend><div class="form-grid">
+   ${f('college', 'College Name', { limit: LIM.college })}${f('degree', 'Degree / Qualification', { req: 1, limit: LIM.degree })}
+   ${f('cgpa', 'CGPA', { limit: LIM.cgpa, mode: 'decimal', hint: '0–10, up to 2 decimal places.' })}${f('twelfth', '12th Percentage', { limit: LIM.twelfth, mode: 'decimal', hint: '0–100, max 3 characters.' })}
+   ${f('gradYear', 'Graduation Year', { limit: LIM.gradYear, mode: 'numeric' })}</div></fieldset>
+  <fieldset class="card form-section"><legend>Professional interests</legend>
+   <p class="field-label" id="dom-label">Interested Domains <span class="opt">(optional, select any)</span></p>
+   <div class="chip-group" role="group" aria-labelledby="dom-label">${DOMAINS.map((d) => `<label class="chip ${state.pf.domains.includes(d) ? 'on' : ''}"><input type="checkbox" data-domain="${d}" ${state.pf.domains.includes(d) ? 'checked' : ''}/><span>${d}</span></label>`).join('')}</div>
+   <div class="form-grid">${f('skills', 'Skills', { area: 2, limit: LIM.skills, cls: 'span-2' })}${f('interests', 'Additional Interests', { area: 2, limit: LIM.interests, cls: 'span-2' })}</div></fieldset>
+  <div class="card form-section">${checkField('pf', 'consent', 'I consent to PRAVIDA using the information I enter for this prototype session only. I confirm I am entering demo information and nothing is saved to a server.')}
+   <button type="submit" class="btn btn-primary btn-lg">Continue to Problem Statements</button></div></form></div>`;
+}
+
+function problemsPage() {
+  const sel = state.problem;
+  const card = (p) => `<article class="card problem-card ${sel?.id === p.id ? 'is-selected' : ''}"><div class="problem-top"><span class="tag">${esc(p.domain)}</span>${sel?.id === p.id ? '<span class="tag tag-selected">✓ Selected</span>' : ''}</div>
+   <h3>${esc(p.title)}</h3><p class="problem-short">${esc(p.short)}</p>
+   <dl class="problem-meta"><div><dt>Origin</dt><dd>${ORIGINS[p.category]}</dd></div><div><dt>Purpose</dt><dd>${PURPOSES[p.category]}</dd></div></dl>
+   <button type="button" class="btn btn-outline" data-action="view:${p.id}" aria-label="View details: ${esc(p.title)}">View Details</button></article>`;
+  const group = (t, b, cat) => `<section class="problem-group"><h2>${t}</h2><p class="muted">${b}</p><div class="grid">${PROBLEMS.filter((p) => p.category === cat).map(card).join('')}</div></section>`;
+  return `<div class="container page">${flow('problems')}<header class="page-head"><h1>Explore problem statements</h1><p>Browse sample problems from two perspectives, then select one to focus on. Viewing problems is free in this prototype.</p></header>
+  ${sel ? `<div class="selected-bar" role="status"><div><span class="muted">Selected problem</span><strong>${esc(sel.title)}</strong></div><button type="button" class="btn btn-primary" data-action="go:payment">Proceed to PRAVIDA Access</button></div>` : ''}
+  ${group('User-Defined Problems', 'Identified by individuals and communities, focused on social benefit and non-profit impact.', 'user')}
+  ${group('Investor-Defined Problems', 'Identified by investors and business stakeholders, focused on commercial feasibility and profitability.', 'investor')}</div>`;
+}
+function viewProblem(id) {
+  const p = PROBLEMS.find((x) => x.id === id); if (!p) return;
+  const isSel = state.problem?.id === id;
+  openModal(p.title, `<p class="lead">${esc(p.description)}</p><dl class="detail-list">
+   <div><dt>Category</dt><dd>${ORIGINS[p.category]} Problem</dd></div><div><dt>Purpose</dt><dd>${PURPOSES[p.category]}</dd></div><div><dt>Domain</dt><dd>${esc(p.domain)}</dd></div>
+   <div><dt>Potential impact</dt><dd>${esc(p.impact)}</dd></div><div><dt>Possible solution direction</dt><dd>${esc(p.solution)}</dd></div></dl>
+   <p class="hint">Sample problem statement for this prototype. No confidential documents or contacts are included.</p>`,
+   `<button type="button" class="btn btn-ghost" data-action="close-modal">Close</button><button type="button" class="btn btn-primary" data-action="select:${id}" ${isSel ? 'disabled' : ''}>${isSel ? '✓ Selected' : 'Select This Problem'}</button>`);
+}
+
+function paymentPage() {
+  const p = state.problem;
+  if (state.receipt) {
+    const r = state.receipt;
+    return `<div class="container page">${flow('chat')}<div class="card receipt" role="status"><span class="receipt-check" aria-hidden="true">✓</span><h1>Demo payment completed</h1><p class="muted">PRAVIDA AI access is now unlocked for this session.</p>
+    <dl class="detail-list"><div><dt>Demo reference</dt><dd class="mono">${r.reference}</dd></div><div><dt>Demo amount</dt><dd>${esc(r.amount)} (simulated)</dd></div><div><dt>Problem</dt><dd>${esc(p.title)}</dd></div><div><dt>Time</dt><dd>${esc(r.when)}</dd></div></dl>
+    <div class="notice" role="note">This was a simulated demonstration. No real payment was processed, no money was charged and no transaction took place. The reference above is a generated demo value, not a real transaction ID.</div>
+    <button type="button" class="btn btn-primary btn-lg" data-action="go:chat" id="open-chat-btn">Open PRAVIDA AI (${Math.max(state.countdown, 0)})</button></div></div>`;
+  }
+  const f = (n, l, o) => field('pay', n, l, o);
+  return `<div class="container page">${flow('payment')}<header class="page-head"><h1>PRAVIDA Access</h1><p>Unlock the PRAVIDA AI business assistant for your selected problem.</p></header>
+  <div class="notice notice-strong" role="alert"><strong>This is a simulated payment demonstration. No real payment is processed.</strong><br>Use fictional details only. This page does not process payments.</div>
+  <div class="two-col"><div class="card"><h2>Your selection</h2><p class="summary-problem">${esc(p.title)}</p><p class="muted">${esc(p.domain)}</p><h3>PRAVIDA AI access includes</h3>
+   <ul class="tick-list"><li>Conversational business guidance in English, Tamil or Tanglish</li><li>Help with planning, research, SWOT, strategy and pitches</li><li>Analysis tailored to your selected problem</li><li>Internship, investor-meeting and proposal planning templates (simulated)</li></ul></div>
+  <form class="card form-section" id="pay-form" novalidate><h2>Demo payment form</h2><span class="tag tag-demo">DEMO ONLY</span><div class="form-grid single">
+   ${f('holder', 'Account Holder Name (demo)', { req: 1, limit: LIM.holder, ph: 'e.g. Demo User' })}${f('bank', 'Bank Name (demo)', { req: 1, limit: LIM.bank, ph: 'e.g. Sample Demo Bank' })}
+   ${f('account', 'Demo Account Number', { req: 1, limit: LIM.account, ph: 'DEMO-000123', hint: 'Must start with DEMO. Never enter a real account number.' })}
+   ${f('amount', 'Demo Amount', { req: 1, limit: LIM.amount, mode: 'numeric', ph: 'e.g. 499', hint: 'Simulated value up to 5 digits. Nothing is charged.' })}</div>
+   ${checkField('pay', 'ack', 'I understand this is a simulation and I am using fictional details only.')}
+   <button type="submit" class="btn btn-primary btn-lg" id="pay-btn">Simulate Payment &amp; Unlock PRAVIDA</button><p class="hint">Details are checked in your browser only and are not stored or sent anywhere.</p></form></div></div>`;
+}
+
+/* ---- Chat ---- */
+function md(src) {
+  const lines = esc(src).replace(/\r/g, '').split('\n');
+  const inl = (t) => t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  let out = '', list = null;
+  const flush = () => { if (list) { out += `<${list.t}>${list.items.map((i) => `<li>${inl(i)}</li>`).join('')}</${list.t}>`; list = null; } };
+  for (const raw of lines) {
+    const line = raw.trimEnd(), b = line.match(/^\s*[-*•]\s+(.*)$/), n = line.match(/^\s*\d+[.)]\s+(.*)$/), h = line.match(/^#{1,6}\s+(.*)$/);
+    if (b || n) { const t = b ? 'ul' : 'ol'; if (!list || list.t !== t) { flush(); list = { t, items: [] }; } list.items.push((b || n)[1]); continue; }
+    flush();
+    if (!line.trim()) continue;
+    out += h ? `<p class="md-heading">${inl(h[1])}</p>` : `<p>${inl(line)}</p>`;
+  }
+  flush();
+  return out;
+}
+function logHtml() {
+  const c = state.chat;
+  const msgs = c.messages.map((m) => `<div class="msg msg-${m.role} ${m.error ? 'msg-error' : ''}">${m.role === 'assistant' ? `<span class="msg-avatar" aria-hidden="true">${logoMark(32)}</span>` : ''}<div class="bubble"><span class="sr-only">${m.role === 'user' ? 'You: ' : 'PRAVIDA: '}</span>${m.role === 'assistant' ? md(m.content) : `<p>${esc(m.content)}</p>`}</div></div>`).join('');
+  const typing = c.loading ? `<div class="msg msg-assistant"><span class="msg-avatar" aria-hidden="true">${logoMark(32)}</span><div class="bubble typing" role="status"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="sr-only">PRAVIDA is typing</span></div></div>` : '';
+  return msgs + typing;
+}
+function updateLog() {
+  const log = $('#chat-log'); if (!log) return;
+  log.innerHTML = logHtml(); log.setAttribute('aria-busy', state.chat.loading);
+  log.scrollTop = log.scrollHeight;
+  const btn = $('#send-btn'), ta = $('#chat-text'), clear = $('#clear-btn');
+  if (btn) { btn.disabled = state.chat.loading || !(ta?.value || '').trim(); btn.innerHTML = state.chat.loading ? '<span class="spinner" aria-hidden="true"></span>' : 'Send'; }
+  if (clear) clear.disabled = state.chat.loading;
+}
+function chatPage() {
+  const c = state.chat, p = state.problem;
+  const tabs = `<div class="tabs" role="tablist" aria-label="PRAVIDA workspace"><button type="button" role="tab" aria-selected="${state.tab === 'chat'}" class="${state.tab === 'chat' ? 'active' : ''}" data-action="tab:chat">AI Assistant</button><button type="button" role="tab" aria-selected="${state.tab === 'planning'}" class="${state.tab === 'planning' ? 'active' : ''}" data-action="tab:planning">Internship &amp; Investor Planning</button></div>`;
+  if (state.tab === 'planning') {
+    return `<div class="container page">${flow('chat')}${tabs}<div class="notice" role="note"><strong>Simulated content.</strong> The opportunities and templates below are static samples for this prototype. No internships, investor meetings or funding opportunities are real or confirmed.</div>
+    <h3 class="section-sub">Sample opportunities</h3><div class="grid">${OPPS.map((o) => `<article class="card opp-card"><span class="tag">${o.type}</span><h4>${o.title}</h4><p>${o.detail}</p><span class="muted">${o.dur}</span></article>`).join('')}</div>
+    <h3 class="section-sub">Planning templates</h3><div class="grid">${TEMPLATES.map((t) => { const done = t.items.filter((_, i) => state.checks[`${t.id}-${i}`]).length;
+      return `<article class="card template-card"><h4>${t.title}</h4><p class="muted" id="prog-${t.id}">${done}/${t.items.length} steps done</p><ul class="checklist">${t.items.map((it, i) => `<li><label><input type="checkbox" data-check="${t.id}-${i}" ${state.checks[`${t.id}-${i}`] ? 'checked' : ''}/><span>${it}</span></label></li>`).join('')}</ul><button type="button" class="btn btn-outline btn-sm" data-action="ask:${t.id}">Ask PRAVIDA to help</button></article>`; }).join('')}</div></div>`;
+  }
+  return `<div class="container page">${flow('chat')}${tabs}<section class="chat" aria-label="PRAVIDA AI chat">
+   <div class="chat-head"><div class="chat-title">${logoMark(38)}<div><h2>PRAVIDA AI</h2><p>${p ? 'Focus: ' + esc(p.title) : 'Business guidance assistant'}</p></div></div>
+    <div class="chat-tools"><div class="lang-select" role="radiogroup" aria-label="PRAVIDA reply language">${LANGS.map((l) => `<button type="button" role="radio" aria-checked="${c.language === l}" class="lang-btn ${c.language === l ? 'active' : ''}" data-action="lang:${l}">${l}</button>`).join('')}</div>
+    <button type="button" class="btn btn-ghost btn-sm" id="clear-btn" data-action="clear" ${c.loading ? 'disabled' : ''}>Clear chat</button></div></div>
+   <div class="chat-log" id="chat-log" role="log" aria-live="polite">${logHtml()}</div>
+   <form class="chat-input" id="chat-form"><label for="chat-text" class="sr-only">Message PRAVIDA</label><textarea id="chat-text" rows="1" maxlength="2000" placeholder="Ask about strategy, market research, pitches, budgets…">${esc(c.draft)}</textarea>
+    <button type="submit" class="btn btn-primary send-btn" id="send-btn" aria-label="Send message" ${c.loading || !c.draft.trim() ? 'disabled' : ''}>${c.loading ? '<span class="spinner" aria-hidden="true"></span>' : 'Send'}</button></form>
+   <p class="chat-foot">Enter to send · Shift+Enter for a new line · PRAVIDA gives general business guidance, not financial or legal advice.</p></section></div>`;
+}
+
+/* ================= RENDER / NAV ================= */
+function render(opts = {}) {
+  let view;
+  const s = state;
+  if (s.page === 'profile') view = profilePage();
+  else if (s.page === 'problems') view = problemsPage();
+  else if (s.page === 'payment' && s.profile && s.problem) view = paymentPage();
+  else if (s.page === 'chat' && s.unlocked) view = chatPage();
+  else { s.page = 'home'; view = homePage(); }
+  $('#app').innerHTML = navbar() + `<main id="main">${view}</main>` + footer();
+  if (s.page === 'chat' && s.tab === 'chat') { const log = $('#chat-log'); if (log) log.scrollTop = log.scrollHeight; autosize(); }
+  if (opts.top !== false) window.scrollTo({ top: 0 });
+}
+function navigate(target) {
+  let dest = target;
+  if (target === 'chat' && !state.unlocked) {
+    toast('Complete the demo access step to unlock PRAVIDA AI.', 'info');
+    dest = !state.profile ? 'profile' : !state.problem ? 'problems' : 'payment';
+  } else if (target === 'payment') {
+    if (!state.profile) { toast('Please complete your profile first.', 'info'); dest = 'profile'; }
+    else if (!state.problem) { toast('Please select a problem statement first.', 'info'); dest = 'problems'; }
+  }
+  if (dest !== 'payment' || !state.receipt) { clearInterval(countdownTimer); }
+  state.menu = false; state.page = dest; state.errors = {};
+  render();
+}
+function scrollToSection(id) {
+  state.menu = false;
+  if (state.page !== 'home') { state.page = 'home'; render({ top: false }); } else { render({ top: false }); }
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true });
+}
+
+/* ================= VALIDATION ================= */
+function validateProfile(v) {
+  const e = {}, name = v.fullName.trim();
+  if (!name) e.fullName = 'Full name is required.'; else if (name.length > 100) e.fullName = 'Full name must be 100 characters or fewer.';
+  if (!v.age) e.age = 'Age is required.'; else if (!/^\d{1,2}$/.test(v.age)) e.age = 'Age must be a number with at most 2 digits.'; else if (+v.age < 10) e.age = 'Please enter a valid age (10–99).';
+  if (!v.phone) e.phone = 'Phone number is required.'; else if (!/^\d{10,12}$/.test(v.phone)) e.phone = 'Phone number must contain 10 to 12 digits.';
+  if (v.address.length > 200) e.address = 'Address must be 200 characters or fewer.';
+  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Please enter a valid email address.';
+  if (!v.qualification.trim()) e.qualification = 'Qualification is required.';
+  if (!v.workingStatus) e.workingStatus = 'Please select your working status.';
+  if (!v.degree.trim()) e.degree = 'Degree / qualification is required.';
+  if (v.cgpa) { if (!/^\d{1,2}(\.\d{1,2})?$/.test(v.cgpa)) e.cgpa = 'CGPA must be a number with up to 2 decimal places.'; else if (+v.cgpa > 10) e.cgpa = 'CGPA must be between 0 and 10.'; }
+  if (v.twelfth) { if (!/^\d{1,3}(\.\d)?$/.test(v.twelfth) || v.twelfth.length > 3) e.twelfth = 'Enter a valid percentage (max 3 characters, e.g. 85 or 100).'; else if (+v.twelfth > 100) e.twelfth = 'Percentage must be between 0 and 100.'; }
+  if (v.gradYear && (!/^\d{4}$/.test(v.gradYear) || +v.gradYear < 1970 || +v.gradYear > 2045)) e.gradYear = 'Enter a valid 4-digit year (1970–2045).';
+  if (!v.consent) e.consent = 'Please give consent to continue with this prototype.';
+  return e;
+}
+function validatePay(v) {
+  const e = {};
+  if (!v.holder.trim()) e.holder = 'Account holder name is required (use a fictional name).';
+  if (!v.bank.trim()) e.bank = 'Bank name is required (use a fictional name).';
+  if (!v.account.trim()) e.account = 'Demo account number is required.';
+  else if (!/^DEMO[-A-Z0-9]*$/i.test(v.account.trim())) e.account = 'Demo account numbers must start with DEMO (e.g. DEMO-000123). Do not enter real details.';
+  if (!v.amount) e.amount = 'Demo amount is required.'; else if (!/^\d{1,5}$/.test(v.amount)) e.amount = 'Amount must be 1 to 5 digits.'; else if (+v.amount === 0) e.amount = 'Amount must be greater than 0.';
+  if (!v.ack) e.ack = 'Please confirm you are using fictional details only.';
+  return e;
+}
+const FILTERS = {
+  age: (v) => digits(v).slice(0, 2), phone: (v) => digits(v).slice(0, 12), gradYear: (v) => digits(v).slice(0, 4),
+  cgpa: (v) => v.replace(/[^\d.]/g, '').slice(0, 5), twelfth: (v) => v.replace(/[^\d.]/g, '').slice(0, 3),
+  amount: (v) => digits(v).slice(0, 5), account: (v) => v.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16)
+};
+function demoRef() {
+  const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', buf = new Uint32Array(8); crypto.getRandomValues(buf);
+  return 'DEMO-REF-' + [...buf].map((n) => ch[n % ch.length]).join('');
+}
+function focusFirstError(prefix, errors) {
+  const k = Object.keys(errors)[0]; if (k) document.getElementById(`${prefix}-${k}`)?.focus();
+}
+
+/* ================= CHAT API ================= */
+function chatContext() {
+  const p = state.profile, pr = state.problem;
+  const interests = p ? [p.domains.length ? 'Domains: ' + p.domains.join(', ') : '', p.skills ? 'Skills: ' + p.skills : '', p.workingStatus ? 'Status: ' + p.workingStatus : ''].filter(Boolean).join('; ') : '';
+  return { problem: pr ? { title: pr.title, origin: ORIGINS[pr.category], domain: pr.domain, description: pr.description } : null, interests };
+}
+async function sendChat(text) {
+  const c = state.chat, content = text.trim();
+  if (!content || c.loading) return;
+  c.messages.push({ role: 'user', content, id: 'u' + uidN++ });
+  c.draft = ''; c.loading = true;
+  const ta = $('#chat-text'); if (ta) { ta.value = ''; autosize(); }
+  toast('Message sent.', 'info'); updateLog();
+  const session = c.session;
+  const payload = c.messages.filter((m) => m.id !== 'greet' && !m.error).map((m) => ({ role: m.role, content: m.content }));
+  const fail = (msg, visible) => { toast(msg, 'error'); c.messages.push({ role: 'assistant', error: true, content: visible, id: 'e' + uidN++ }); };
+  try {
+    const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: payload, language: c.language, context: chatContext() }) });
+    let data = null; try { data = await res.json(); } catch { /* not JSON */ }
+    if (session !== c.session) return;
+    if (!res.ok || !data?.reply) { const m = data?.error || 'The AI service could not respond right now.'; fail(m, `Sorry, I couldn't answer that. ${m}`); }
+    else c.messages.push({ role: 'assistant', content: data.reply, id: 'a' + uidN++ });
+  } catch {
+    if (session !== c.session) return;
+    fail('Network error. Please check your connection and try again.', 'Sorry, I could not reach the server. Please check your connection and try again.');
+  } finally { if (session === c.session) { c.loading = false; if (state.page === 'chat' && state.tab === 'chat') { updateLog(); $('#chat-text')?.focus(); } } }
+}
+function autosize() { const ta = $('#chat-text'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; }
+
+/* ================= EVENTS ================= */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const [a, arg] = el.dataset.action.split(/:(.+)/);
+  if (a === 'modal-backdrop') { if (e.target === el) closeModal(); return; }
+  switch (a) {
+    case 'go': navigate(arg); break;
+    case 'menu': state.menu = !state.menu; render({ top: false }); break;
+    case 'scroll': scrollToSection(arg); break;
+    case 'info': openModal(INFO[arg].title, INFO[arg].body.map((t) => `<p>${esc(t)}</p>`).join('')); break;
+    case 'close-modal': closeModal(); break;
+    case 'view': viewProblem(arg); break;
+    case 'select': {
+      const p = PROBLEMS.find((x) => x.id === arg); state.problem = p; closeModal();
+      toast(`Problem selected: ${p.title}`); render({ top: false }); break;
+    }
+    case 'tab': state.tab = arg; render({ top: false }); break;
+    case 'lang': state.chat.language = arg; $$('.lang-btn').forEach((b) => { const on = b.dataset.action === 'lang:' + arg; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); }); break;
+    case 'clear': { const c = state.chat; c.session++; c.messages = [{ role: 'assistant', content: GREETING, id: 'greet' }]; c.loading = false; toast('Chat cleared.', 'info'); updateLog(); break; }
+    case 'ask': { const t = TEMPLATES.find((x) => x.id === arg); state.chat.draft = t.prompt; state.tab = 'chat'; render({ top: false }); const ta = $('#chat-text'); ta?.focus(); autosize(); updateLog(); break; }
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'chat-text') { state.chat.draft = t.value; autosize(); const b = $('#send-btn'); if (b) b.disabled = state.chat.loading || !t.value.trim(); return; }
+  if (!t.dataset.f) return;
+  const [form, name] = t.dataset.f.split('.');
+  let val = t.type === 'checkbox' ? t.checked : t.value;
+  if (typeof val === 'string' && FILTERS[name]) { val = FILTERS[name](val); t.value = val; }
+  state[form][name] = val;
+  const cnt = $(`#cnt-${form}-${name}`); if (cnt) cnt.textContent = `${String(val).length}/${t.maxLength}`;
+  if (state.errors[name]) {
+    state.errors[name] = undefined; t.setAttribute('aria-invalid', 'false');
+    const er = $(`#err-${form}-${name}`); if (er) er.textContent = '';
+    t.closest('.field')?.classList.remove('has-error');
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset.domain) {
+    const d = t.dataset.domain, list = state.pf.domains;
+    state.pf.domains = t.checked ? [...list, d] : list.filter((x) => x !== d);
+    t.closest('.chip').classList.toggle('on', t.checked);
+  } else if (t.dataset.check) {
+    state.checks[t.dataset.check] = t.checked;
+    const id = t.dataset.check.split('-')[0], tpl = TEMPLATES.find((x) => x.id === id);
+    const done = tpl.items.filter((_, i) => state.checks[`${id}-${i}`]).length;
+    const prog = $(`#prog-${id}`); if (prog) prog.textContent = `${done}/${tpl.items.length} steps done`;
+  } else if (t.dataset.f && t.tagName === 'SELECT') {
+    const [form, name] = t.dataset.f.split('.'); state[form][name] = t.value;
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#modal-root').innerHTML) closeModal();
+  if (e.target.id === 'chat-text' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(state.chat.draft); }
+});
+
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const id = e.target.id;
+  if (id === 'chat-form') { sendChat(state.chat.draft); return; }
+  if (id === 'profile-form') {
+    state.pf.fullName = state.pf.fullName.trim();
+    const errs = validateProfile(state.pf); state.errors = errs;
+    if (Object.keys(errs).length) { toast('Please correct the highlighted fields and try again.', 'error'); render({ top: false }); focusFirstError('pf', errs); return; }
+    state.profile = { ...state.pf, domains: [...state.pf.domains] };
+    toast('Profile completed successfully! Welcome to PRAVIDA.'); state.page = 'problems'; state.errors = {}; render();
+  }
+  if (id === 'pay-form') {
+    if (state.processing) return;
+    const errs = validatePay(state.pay); state.errors = errs;
+    if (Object.keys(errs).length) { toast('Please correct the highlighted fields and try again.', 'error'); render({ top: false }); focusFirstError('pay', errs); return; }
+    state.processing = true;
+    const btn = $('#pay-btn'); btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Processing demo…';
+    setTimeout(() => {
+      // Keep only the amount and a generated reference; discard account holder, bank and account number.
+      state.receipt = { reference: demoRef(), amount: state.pay.amount, when: new Date().toLocaleString() };
+      state.pay = emptyPay(); state.errors = {}; state.processing = false; state.unlocked = true; state.countdown = 6;
+      toast('Demo payment completed! PRAVIDA AI access is now unlocked.');
+      setTimeout(() => toast('PRAVIDA AI is unlocked and ready.'), 600);
+      render();
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        state.countdown--;
+        const b = $('#open-chat-btn');
+        if (state.countdown <= 0 || !b) { clearInterval(countdownTimer); if (b) navigate('chat'); return; }
+        b.textContent = `Open PRAVIDA AI (${state.countdown})`;
+      }, 1000);
+    }, 1200);
+  }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
