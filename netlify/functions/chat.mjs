@@ -116,6 +116,7 @@ export default async (req) => {
     });
 
     if (!upstream.ok) {
+      console.log('Anthropic error:',upstream.status,await upstream.text());
       const status = upstream.status === 429 ? 429 : 502;
       return json(
         { error: status === 429 ? 'The AI service is busy. Please try again shortly.' : 'The AI service returned an error.' },
